@@ -1,6 +1,6 @@
 # Panduan Pengembangan Lokal & Pemindahan ke PC Server
 
-Panduan ini berisi langkah lengkap untuk menjalankan **RDM Internal MTs Persis 23** di komputer lokal maupun saat memindahkan aplikasi ke PC server sekolah.
+Panduan ini berisi langkah lengkap untuk menjalankan **Rapor Digital Lembaga** di komputer lokal maupun saat memindahkan aplikasi ke PC server sekolah/madrasah.
 
 ## 1. Spesifikasi Lingkungan Wajib
 
@@ -27,8 +27,8 @@ npm -v
 
 ```bash
 # 1. Clone repositori
-git clone https://github.com/najmialazhar/rdm-pesantren23.git rdm-pesantren
-cd rdm-pesantren
+git clone https://github.com/najmialazhar/rapor-digital-lembaga.git rapor-digital-lembaga
+cd rapor-digital-lembaga
 
 # 2. Pasang paket PHP & JS
 composer install
@@ -40,16 +40,16 @@ cp .env.example .env
 
 ### Buat Database & Konfigurasi `.env`
 
-Buat database `rdm_pesantren` di MariaDB (via phpMyAdmin atau CLI `mariadb`):
+Buat database `rapor_digital_lembaga` di MariaDB (via phpMyAdmin atau CLI `mariadb`):
 
 ```sql
-CREATE DATABASE rdm_pesantren CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE rapor_digital_lembaga CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 Lalu sesuaikan bagian database pada `.env`:
 
 ```env
-APP_NAME="RDM MTs Persis 23"
+APP_NAME="Rapor Digital Lembaga"
 APP_ENV=local
 APP_DEBUG=true
 APP_URL=http://127.0.0.1:8000
@@ -57,7 +57,7 @@ APP_URL=http://127.0.0.1:8000
 DB_CONNECTION=mariadb
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=rdm_pesantren
+DB_DATABASE=rapor_digital_lembaga
 DB_USERNAME=root
 DB_PASSWORD=password_mariadb_anda
 ```

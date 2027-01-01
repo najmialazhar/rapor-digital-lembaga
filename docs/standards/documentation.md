@@ -1,6 +1,6 @@
 # Standar Dokumentasi & Keutuhan Tautan
 
-Dokumen ini mengatur penulisan seluruh berkas dokumentasi pada proyek **RDM Internal MTs Persis 23**.
+Dokumen ini mengatur penulisan seluruh berkas dokumentasi pada proyek **Rapor Digital Lembaga**.
 
 ## Kerangka Diataxis
 

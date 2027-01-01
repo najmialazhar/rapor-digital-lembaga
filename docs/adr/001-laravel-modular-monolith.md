@@ -6,7 +6,7 @@ Disetujui
 
 ## Konteks
 
-Aplikasi RDM internal MTs Persis 23 mencakup banyak area bisnis yang saling terhubung (manajemen tahun ajaran, siswa, penilaian guru mapel, rekap wali kelas, leger, dan cetak PDF rapor). Jika seluruh controller, action, dan model ditumpuk di folder global tanpa batas modul, kode cepat membesar dan rawan merusak fitur lain saat pengembangan berbasis agent.
+Aplikasi Rapor Digital Lembaga mencakup banyak area bisnis yang saling terhubung (manajemen tahun ajaran, siswa, penilaian guru mapel, rekap wali kelas, leger, dan cetak PDF rapor). Jika seluruh controller, action, dan model ditumpuk di folder global tanpa batas modul, kode cepat membesar dan rawan merusak fitur lain saat pengembangan berbasis agent.
 
 ## Keputusan
 

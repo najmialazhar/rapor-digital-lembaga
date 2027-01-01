@@ -5,7 +5,7 @@ description: Prosedur standar pengerjaan satu issue/fitur dari awal hingga PR me
 
 # SOP Implementasi Fitur (1 Issue = 1 Branch)
 
-Skill ini menjadi panduan baku setiap kali mengerjakan issue atau irisan fitur baru pada proyek **RDM Internal MTs Persis 23**.
+Skill ini menjadi panduan baku setiap kali mengerjakan issue atau irisan fitur baru pada proyek **Rapor Digital Lembaga**.
 
 ## Urutan Langkah Kerja
 

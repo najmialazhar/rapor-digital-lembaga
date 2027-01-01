@@ -1,4 +1,4 @@
-# Dokumentasi RDM Internal MTs Persis 23
+# Dokumentasi Rapor Digital Lembaga
 
 Dokumentasi ini disusun mengikuti kerangka **Diataxis** agar seluruh keputusan arsitektur, referensi teknis, dan panduan kerja mudah ditelusuri selama pengembangan aplikasi.
 
@@ -19,4 +19,4 @@ Dokumentasi ini disusun mengikuti kerangka **Diataxis** agar seluruh keputusan a
   - [Alur Kerja 1 Issue = 1 Branch & PR](how-to/workflow-issue-dan-pr.md)
   - [Pengembangan Lokal (Laragon & MariaDB)](how-to/local-development.md)
   - [Skenario Testing Manual Seluruh Modul](how-to/skenario-testing-manual.md)
-- **[Peta Jalan Proyek (Roadmap)](ROADMAP.md)**: Urutan fase pembangunan aplikasi RDM internal.
+- **[Peta Jalan Proyek (Roadmap)](ROADMAP.md)**: Urutan fase pembangunan aplikasi Rapor Digital Lembaga.

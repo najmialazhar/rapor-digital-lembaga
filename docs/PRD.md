@@ -1,4 +1,4 @@
-# Product Requirements Document (PRD): RDM Internal MTs Persis 23
+# Product Requirements Document (PRD): Rapor Digital Lembaga
 
 > **Status Dokumen:** Draf Awal *(berdasarkan bedah template `RAPORT WALI KELAS 7A.xlsb` dari Kepala TU dan alur standar RDM Kemenag; menunggu verifikasi akhir dari akses RDM sekolah)*.
 
@@ -6,7 +6,7 @@
 
 ## 1. Ringkasan & Tujuan Produk
 
-Membangun aplikasi web **Rapor Digital Madrasah (RDM) Internal** untuk **MTs Persis 23** berbasis Laravel 13 dan MariaDB yang:
+Membangun aplikasi web **Rapor Digital Lembaga** (*white-label* multi-jenjang) berbasis Laravel 13 dan MariaDB yang:
 - Menggantikan pengelolaan nilai berbasis file Excel (`.xlsb`) per kelas yang terpecah-pecah dan rawan rusak rumus.
 - Mengadopsi alur kerja yang sederhana, terstruktur per peran, dan akrab bagi guru seperti **RDM Kemenag**.
 - Tetap mengakomodasi kekhasan struktur mata pelajaran dan format rapor **PP. Persis (Bidgar Dikdasmen)**.
