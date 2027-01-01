@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panduan Instalasi — Rapor Digital Lembaga v2.4.0</title>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --surface-2: #f8fafc;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --muted: #64748b;
+            --emerald: #15803d;
+            --emerald-soft: #dcfce7;
+            --emerald-border: #86efac;
+            --term-bg: #0f172a;
+            --term-top: #1e293b;
+            --term-text: #e2e8f0;
+            --amber: #f59e0b;
+            --sky: #38bdf8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        /* Top Bar */
+        .topbar {
+            height: 54px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--emerald);
+            color: #fff;
+            font-weight: 800;
+            font-size: 14px;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 4px 10px rgba(21, 128, 61, 0.25);
+        }
+        .brand-title { font-size: 15px; font-weight: 700; color: var(--text); }
+        .brand-sub { font-size: 11.5px; color: var(--muted); }
+        .top-pills { display: flex; align-items: center; gap: 10px; }
+        .pill {
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface-2);
+            color: #334155;
+        }
+        .pill.green {
+            background: var(--emerald-soft);
+            border-color: var(--emerald-border);
+            color: var(--emerald);
+        }
+
+        /* Layout */
+        .layout {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            gap: 16px;
+            padding: 14px 20px 92px;
+            overflow: hidden;
+        }
+
+        /* Sidebar Stepper */
+        .sidebar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .side-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .progress-track {
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--emerald);
+            border-radius: 999px;
+            transition: width 350ms ease;
+        }
+        .step-list { display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+        .step-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: var(--surface-2);
+            transition: all 220ms ease;
+            cursor: pointer;
+        }
+        .step-item.active {
+            background: #f0fdf4;
+            border-color: var(--emerald-border);
+            box-shadow: 0 2px 8px rgba(21, 128, 61, 0.08);
+        }
+        .step-item.done {
+            background: #ffffff;
+            border-color: #cbd5e1;
+        }
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+        .step-item.active .step-num { background: var(--emerald); color: #fff; }
+        .step-item.done .step-num { background: #16a34a; color: #fff; }
+        .step-title { font-size: 12.5px; font-weight: 700; color: var(--text); }
+        .step-desc { font-size: 11px; color: var(--muted); }
+        .side-footer {
+            margin-top: auto;
+            padding: 10px 11px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            font-size: 11px;
+            color: #475569;
+            line-height: 1.45;
+        }
+        .side-footer code {
+            background: #e2e8f0;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 10.5px;
+            color: #0f172a;
+        }
+
+        /* Main Stage */
+        .stage {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+        .panel { display: none; flex-direction: column; gap: 14px; height: 100%; }
+        .panel.active { display: flex; }
+        .panel-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+        .panel-header h1 { font-size: 18px; font-weight: 800; color: var(--text); }
+        .panel-header p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+        .step-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            white-space: nowrap;
+        }
+
+        /* Prerequisite Cards */
+        .prereq-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+        .prereq-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 11px;
+            background: var(--surface-2);
+            transition: all 240ms ease;
+        }
+        .prereq-card.ok {
+            border-color: var(--emerald-border);
+            background: #f0fdf4;
+        }
+        .prereq-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+        .prereq-name { font-size: 13px; font-weight: 800; }
+        .prereq-status {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            color: #475569;
+        }
+        .prereq-card.ok .prereq-status { background: #16a34a; color: #fff; }
+        .prereq-ver { font-size: 11.5px; font-weight: 600; color: #334155; }
+        .prereq-sub { font-size: 10.5px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+        /* Terminal */
+        .terminal {
+            background: var(--term-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #334155;
+            flex: 1;
+            min-height: 0;
+        }
+        .term-bar {
+            height: 34px;
+            background: var(--term-top);
+            padding: 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #334155;
+        }
+        .term-dots { display: flex; align-items: center; gap: 6px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .dot.r { background: #ef4444; }
+        .dot.y { background: #f59e0b; }
+        .dot.g { background: #22c55e; }
+        .term-title { font-size: 11.5px; color: #cbd5e1; font-family: Consolas, monospace; margin-left: 8px; }
+        .copy-btn {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #e2e8f0;
+            cursor: pointer;
+        }
+        .copy-btn.copied {
+            border-color: #22c55e;
+            background: #14532d;
+            color: #bbf7d0;
+        }
+        .term-body {
+            padding: 12px 14px;
+            font-family: Consolas, 'Cascadia Mono', monospace;
+            font-size: 12.5px;
+            line-height: 1.55;
+            color: var(--term-text);
+            overflow-y: auto;
+            flex: 1;
+        }
+        .t-line { white-space: pre-wrap; word-break: break-word; }
+        .t-prompt { color: #4ade80; font-weight: 700; }
+        .t-cmd { color: #f8fafc; font-weight: 600; }
+        .t-info { color: #94a3b8; }
+        .t-ok { color: #4ade80; }
+        .t-warn { color: #fbbf24; }
+        .t-accent { color: #38bdf8; }
+        .cursor-blink {
+            display: inline-block;
+            width: 8px;
+            height: 14px;
+            background: #4ade80;
+            vertical-align: middle;
+            animation: blink 900ms steps(2) infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Split DB + .env */
+        .split-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            flex: 1;
+            min-height: 0;
+        }
+        .code-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background: #0f172a;
+        }
+        .code-card-head {
+            padding: 8px 12px;
+            background: #1e293b;
+            color: #e2e8f0;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .env-editor {
+            padding: 12px 14px;
+            font-family: Consolas, monospace;
+            font-size: 12.5px;
+            line-height: 1.65;
+            color: #e2e8f0;
+            flex: 1;
+        }
+        .env-row {
+            padding: 2px 6px;
+            border-radius: 5px;
+            transition: background 200ms ease;
+        }
+        .env-row.hl {
+            background: rgba(34, 197, 94, 0.2);
+            outline: 1px solid rgba(74, 222, 128, 0.55);
+        }
+        .env-k { color: #38bdf8; }
+        .env-v { color: #fde047; }
+
+        /* Info Banner */
+        .note-card {
+            border-radius: 11px;
+            padding: 10px 14px;
+            background: #f0fdf4;
+            border: 1px solid var(--emerald-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 12px;
+            color: #14532d;
+            transition: all 220ms ease;
+        }
+        .note-card strong { color: #14532d; }
+        .note-card code {
+            background: #dcfce7;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-weight: 700;
+        }
+
+        /* Action Cards & Launch Button */
+        .launch-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .mode-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            background: var(--surface-2);
+        }
+        .mode-card.active {
+            border-color: var(--emerald-border);
+            background: #f0fdf4;
+        }
+        .mode-card h3 { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; }
+        .mode-card p { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+        .cmd-chip {
+            font-family: Consolas, monospace;
+            font-size: 12.5px;
+            font-weight: 700;
+            background: #0f172a;
+            color: #4ade80;
+            padding: 7px 10px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .launch-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+        }
+        .btn-primary {
+            background: var(--emerald);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+        }
+
+        /* Production Checklist */
+        .prod-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .prod-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 12px;
+            background: var(--surface-2);
+            font-size: 12px;
+            transition: all 220ms ease;
+        }
+        .prod-item.ok {
+            border-color: var(--emerald-border);
+            background: #f0fdf4;
+        }
+        .prod-item strong { display: block; font-size: 12.5px; margin-bottom: 2px; }
+        .prod-item code {
+            font-family: Consolas, monospace;
+            background: #e2e8f0;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-badge">RDL</div>
+            <div>
+                <div class="brand-title">Panduan Instalasi — Rapor Digital Lembaga</div>
+                <div class="brand-sub">White-Label Multi-Jenjang (MI/SD • MTs/SMP • MA/SMA/SMK)</div>
+            </div>
+        </div>
+        <div class="top-pills">
+            <span class="pill">github.com/najmialazhar/rapor-digital-lembaga</span>
+            <span class="pill green">Versi 2.4.0</span>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="side-head">
+                <span>Tahap Instalasi</span>
+                <span id="progress-label">0 / 6</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div class="step-list">
+                <div class="step-item active" id="nav-step-1">
+                    <div class="step-num">1</div>
+                    <div>
+                        <div class="step-title">Cek Prasyarat</div>
+                        <div class="step-desc">PHP 8.4, MariaDB, Node 22</div>
+                    </div>
+                </div>
+                <div class="step-item" id="nav-step-2">
+                    <div class="step-num">2</div>
+                    <div>
+                        <div class="step-title">Clone &amp; Dependensi</div>
+                        <div class="step-desc">Git, Composer &amp; NPM</div>
+                    </div>
+                </div>
+                <div class="step-item" id="nav-step-3">
+                    <div class="step-num">3</div>
+                    <div>
+                        <div class="step-title">Database &amp; .env</div>
+                        <div class="step-desc">MariaDB &amp; konfigurasi</div>
+                    </div>
+                </div>
+                <div class="step-item" id="nav-step-4">
+                    <div class="step-num">4</div>
+                    <div>
+                        <div class="step-title">Key, Migrasi &amp; Build</div>
+                        <div class="step-desc">Artisan &amp; Vite build</div>
+                    </div>
+                </div>
+                <div class="step-item" id="nav-step-5">
+                    <div class="step-num">5</div>
+                    <div>
+                        <div class="step-title">Jalankan &amp; /setup</div>
+                        <div class="step-desc">Aktivasi awal lembaga</div>
+                    </div>
+                </div>
+                <div class="step-item" id="nav-step-6">
+                    <div class="step-num">6</div>
+                    <div>
+                        <div class="step-title">Verifikasi &amp; Produksi</div>
+                        <div class="step-desc">composer check &amp; server</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="side-footer">
+                Sumber panduan: <code>README.md</code><br />
+                Ikuti setiap langkah berurutan agar aplikasi berjalan mulus di lokal maupun PC server.
+            </div>
+        </aside>
+
+        <main class="stage">
+            <!-- PANEL 1: PRASYARAT -->
+            <section class="panel active" id="panel-1">
+                <div class="panel-header">
+                    <div>
+                        <h1>1. Pastikan Prasyarat Sistem Terpasang</h1>
+                        <p>Siapkan PHP 8.4 beserta ekstensi wajib, Composer 2.x, MariaDB 11/12, Node.js 22, dan Git.</p>
+                    </div>
+                    <span class="step-tag">Langkah 1 dari 6</span>
+                </div>
+
+                <div class="prereq-grid">
+                    <div class="prereq-card" id="req-php">
+                        <div class="prereq-top"><span class="prereq-name">PHP</span><span class="prereq-status">Cek</span></div>
+                        <div class="prereq-ver">v8.4.x</div>
+                        <div class="prereq-sub">pdo_mysql, mysqli, mbstring, zip, openssl</div>
+                    </div>
+                    <div class="prereq-card" id="req-composer">
+                        <div class="prereq-top"><span class="prereq-name">Composer</span><span class="prereq-status">Cek</span></div>
+                        <div class="prereq-ver">v2.8.x</div>
+                        <div class="prereq-sub">Dependency manager Laravel 13</div>
+                    </div>
+                    <div class="prereq-card" id="req-mariadb">
+                        <div class="prereq-top"><span class="prereq-name">MariaDB</span><span class="prereq-status">Cek</span></div>
+                        <div class="prereq-ver">11.x / 12.x</div>
+                        <div class="prereq-sub">Port 3306 • utf8mb4</div>
+                    </div>
+                    <div class="prereq-card" id="req-node">
+                        <div class="prereq-top"><span class="prereq-name">Node.js</span><span class="prereq-status">Cek</span></div>
+                        <div class="prereq-ver">v22 LTS + NPM</div>
+                        <div class="prereq-sub">Build Tailwind v4 &amp; daisyUI 5</div>
+                    </div>
+                    <div class="prereq-card" id="req-git">
+                        <div class="prereq-top"><span class="prereq-name">Git</span><span class="prereq-status">Cek</span></div>
+                        <div class="prereq-ver">v2.4x</div>
+                        <div class="prereq-sub">Clone &amp; pembaruan rilis</div>
+                    </div>
+                </div>
+
+                <div class="terminal">
+                    <div class="term-bar">
+                        <div class="term-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">Terminal — Cek Lingkungan</span></div>
+                        <button class="copy-btn" id="btn-copy-1">Salin Perintah</button>
+                    </div>
+                    <div class="term-body" id="term-1"></div>
+                </div>
+            </section>
+
+            <!-- PANEL 2: CLONE & DEPENDENSI -->
+            <section class="panel" id="panel-2">
+                <div class="panel-header">
+                    <div>
+                        <h1>2. Clone Repositori &amp; Pasang Dependensi</h1>
+                        <p>Unduh kode sumber dari GitHub lalu pasang paket PHP (Composer) dan aset frontend (NPM).</p>
+                    </div>
+                    <span class="step-tag">Langkah 2 dari 6</span>
+                </div>
+
+                <div class="terminal">
+                    <div class="term-bar">
+                        <div class="term-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">Terminal — Clone &amp; Install Paket</span></div>
+                        <button class="copy-btn" id="btn-copy-2">Salin Perintah</button>
+                    </div>
+                    <div class="term-body" id="term-2"></div>
+                </div>
+            </section>
+
+            <!-- PANEL 3: DATABASE & .ENV -->
+            <section class="panel" id="panel-3">
+                <div class="panel-header">
+                    <div>
+                        <h1>3. Siapkan Database MariaDB &amp; File .env</h1>
+                        <p>Buat database kosong di MariaDB, salin <code>.env.example</code> menjadi <code>.env</code>, lalu atur koneksi database.</p>
+                    </div>
+                    <span class="step-tag">Langkah 3 dari 6</span>
+                </div>
+
+                <div class="split-2">
+                    <div class="code-card">
+                        <div class="code-card-head">
+                            <span>MariaDB CLI / phpMyAdmin</span>
+                            <button class="copy-btn" id="btn-copy-sql">Salin SQL</button>
+                        </div>
+                        <div class="term-body" id="term-sql"></div>
+                    </div>
+
+                    <div class="code-card">
+                        <div class="code-card-head">
+                            <span>Editor Konfigurasi — .env</span>
+                            <button class="copy-btn" id="btn-copy-env">cp .env.example .env</button>
+                        </div>
+                        <div class="env-editor" id="env-editor">
+                            <div class="env-row" id="env-app-name"><span class="env-k">APP_NAME</span>=<span class="env-v" id="val-app-name">Laravel</span></div>
+                            <div class="env-row"><span class="env-k">APP_ENV</span>=<span class="env-v">local</span></div>
+                            <div class="env-row"><span class="env-k">APP_DEBUG</span>=<span class="env-v">true</span></div>
+                            <div class="env-row"><span class="env-k">APP_URL</span>=<span class="env-v">http://127.0.0.1:8000</span></div>
+                            <div class="env-row">&nbsp;</div>
+                            <div class="env-row" id="env-db-conn"><span class="env-k">DB_CONNECTION</span>=<span class="env-v" id="val-db-conn">sqlite</span></div>
+                            <div class="env-row" id="env-db-host"><span class="env-k">DB_HOST</span>=<span class="env-v" id="val-db-host"># 127.0.0.1</span></div>
+                            <div class="env-row" id="env-db-port"><span class="env-k">DB_PORT</span>=<span class="env-v" id="val-db-port"># 3306</span></div>
+                            <div class="env-row" id="env-db-name"><span class="env-k">DB_DATABASE</span>=<span class="env-v" id="val-db-name"># laravel</span></div>
+                            <div class="env-row" id="env-db-user"><span class="env-k">DB_USERNAME</span>=<span class="env-v" id="val-db-user"># root</span></div>
+                            <div class="env-row" id="env-db-pass"><span class="env-k">DB_PASSWORD</span>=<span class="env-v" id="val-db-pass">#</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 4: KEY, MIGRATE, BUILD -->
+            <section class="panel" id="panel-4">
+                <div class="panel-header">
+                    <div>
+                        <h1>4. Generate App Key, Migrasi Database &amp; Build Aset</h1>
+                        <p>Buat kunci enkripsi aplikasi, jalankan seluruh skema tabel MariaDB, dan kompilasi CSS/JS Vite.</p>
+                    </div>
+                    <span class="step-tag">Langkah 4 dari 6</span>
+                </div>
+
+                <div class="terminal">
+                    <div class="term-bar">
+                        <div class="term-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">Terminal — Inisialisasi Laravel &amp; Vite</span></div>
+                        <button class="copy-btn" id="btn-copy-4">Salin Perintah</button>
+                    </div>
+                    <div class="term-body" id="term-4"></div>
+                </div>
+
+                <div class="note-card" id="note-storage-link">
+                    <div>
+                        <strong>Info Penting Logo &amp; Shared Hosting:</strong> Logo lembaga &amp; kop cetak sudah disajikan langsung melalui rute <code>/media/{path}</code>. Perintah <code>php artisan storage:link</code> bersifat opsional bila server mendukung symlink.
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 5: JALANKAN SERVER & MENUJU /setup -->
+            <section class="panel" id="panel-5">
+                <div class="panel-header">
+                    <div>
+                        <h1>5. Menjalankan Aplikasi &amp; Aktivasi Awal (/setup)</h1>
+                        <p>Jalankan server lokal lalu buka browser — database kosong otomatis diarahkan ke halaman /setup.</p>
+                    </div>
+                    <span class="step-tag">Langkah 5 dari 6</span>
+                </div>
+
+                <div class="launch-grid">
+                    <div class="mode-card" id="card-mode-dev">
+                        <h3>Mode Pengembangan (Hot Reload)</h3>
+                        <p>Menjalankan server Laravel, antrean, log, dan Vite watch secara bersamaan.</p>
+                        <span class="cmd-chip">composer dev</span>
+                    </div>
+                    <div class="mode-card active" id="card-mode-serve">
+                        <h3>Mode Sederhana (Pakai Hasil Build)</h3>
+                        <p>Cocok untuk uji cepat lokal setelah menjalankan <code>npm run build</code>.</p>
+                        <span class="cmd-chip">php artisan serve</span>
+                    </div>
+                </div>
+
+                <div class="terminal" style="max-height: 185px;">
+                    <div class="term-bar">
+                        <div class="term-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">Terminal — Server Lokal</span></div>
+                    </div>
+                    <div class="term-body" id="term-5"></div>
+                </div>
+
+                <div class="launch-bar">
+                    <div>
+                        <div style="font-size:13px;font-weight:700;">Server aktif di <code>http://127.0.0.1:8000</code></div>
+                        <div style="font-size:11.5px;color:#64748b;">Klik tombol di kanan untuk langsung mencoba aktivasi awal lembaga secara interaktif.</div>
+                    </div>
+                    <button class="btn-primary" id="btn-launch-app">Buka http://127.0.0.1:8000 &rarr;</button>
+                </div>
+            </section>
+
+            <!-- PANEL 6: VERIFIKASI & PRODUKSI -->
+            <section class="panel" id="panel-6">
+                <div class="panel-header">
+                    <div>
+                        <h1>6. Verifikasi Kualitas &amp; Checklist Server Produksi</h1>
+                        <p>Pastikan kode lolos <code>composer check</code> dan terapkan pengaturan aman sebelum dipakai di PC Server / VPS.</p>
+                    </div>
+                    <span class="step-tag">Langkah 6 dari 6</span>
+                </div>
+
+                <div class="terminal" style="max-height: 225px;">
+                    <div class="term-bar">
+                        <div class="term-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">Terminal — composer check</span></div>
+                        <button class="copy-btn" id="btn-copy-6">Salin Perintah</button>
+                    </div>
+                    <div class="term-body" id="term-6"></div>
+                </div>
+
+                <div class="prod-grid">
+                    <div class="prod-item" id="prod-env">
+                        <strong>1. Mode Produksi di .env</strong>
+                        Atur <code>APP_ENV=production</code> dan <code>APP_DEBUG=false</code>.
+                    </div>
+                    <div class="prod-item" id="prod-opt">
+                        <strong>2. Cache Konfigurasi &amp; Rute</strong>
+                        Jalankan <code>php artisan optimize</code> di server produksi.
+                    </div>
+                    <div class="prod-item" id="prod-docroot">
+                        <strong>3. Document Root ke public/</strong>
+                        Arahkan Nginx / Apache / Laragon ke folder <code>public/</code>.
+                    </div>
+                    <div class="prod-item" id="prod-seed">
+                        <strong>4. Jangan Jalankan db:seed</strong>
+                        Di server lembaga, isi data lewat <code>/setup</code> &amp; Impor Excel.
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+        window.__installStudio = {
+            setStep(stepNum, doneCount = stepNum - 1) {
+                for (let i = 1; i <= 6; i++) {
+                    const nav = document.getElementById(`nav-step-${i}`);
+                    const panel = document.getElementById(`panel-${i}`);
+                    if (!nav || !panel) continue;
+                    nav.classList.remove('active', 'done');
+                    if (i <= doneCount) {
+                        nav.classList.add('done');
+                        nav.querySelector('.step-num').textContent = '✓';
+                    } else if (i === stepNum) {
+                        nav.classList.add('active');
+                        nav.querySelector('.step-num').textContent = String(i);
+                    } else {
+                        nav.querySelector('.step-num').textContent = String(i);
+                    }
+                    panel.classList.toggle('active', i === stepNum);
+                }
+                const pct = Math.round((doneCount / 6) * 100);
+                document.getElementById('progress-fill').style.width = `${pct}%`;
+                document.getElementById('progress-label').textContent = `${doneCount} / 6`;
+            },
+
+            markAllDone() {
+                this.setStep(6, 6);
+                document.getElementById('nav-step-6').classList.add('done');
+                document.getElementById('nav-step-6').querySelector('.step-num').textContent = '✓';
+            },
+
+            checkPrereq(id, statusText = 'OK') {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.classList.add('ok');
+                const badge = el.querySelector('.prereq-status');
+                if (badge) badge.textContent = statusText;
+            },
+
+            clearTerm(termId) {
+                const el = document.getElementById(termId);
+                if (el) el.innerHTML = '';
+            },
+
+            appendLine(termId, html) {
+                const el = document.getElementById(termId);
+                if (!el) return;
+                const div = document.createElement('div');
+                div.className = 't-line';
+                div.innerHTML = html;
+                el.appendChild(div);
+                el.scrollTop = el.scrollHeight;
+            },
+
+            async typeCommand(termId, promptText, cmd, charDelay = 28) {
+                const el = document.getElementById(termId);
+                if (!el) return;
+                const div = document.createElement('div');
+                div.className = 't-line';
+                const pSpan = document.createElement('span');
+                pSpan.className = 't-prompt';
+                pSpan.textContent = promptText;
+                const cSpan = document.createElement('span');
+                cSpan.className = 't-cmd';
+                const cur = document.createElement('span');
+                cur.className = 'cursor-blink';
+                div.append(pSpan, cSpan, cur);
+                el.appendChild(div);
+                el.scrollTop = el.scrollHeight;
+
+                for (const ch of cmd) {
+                    cSpan.textContent += ch;
+                    el.scrollTop = el.scrollHeight;
+                    await sleep(charDelay);
+                }
+                cur.remove();
+            },
+
+            highlightEnv(rowId, valId, newVal) {
+                document.querySelectorAll('.env-row.hl').forEach((r) => r.classList.remove('hl'));
+                const row = document.getElementById(rowId);
+                const val = document.getElementById(valId);
+                if (row) row.classList.add('hl');
+                if (val && newVal !== undefined) val.textContent = newVal;
+            },
+
+            clearEnvHighlight() {
+                document.querySelectorAll('.env-row.hl').forEach((r) => r.classList.remove('hl'));
+            },
+
+            markProd(id) {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('ok');
+            },
+        };
+    </script>
+</body>
+</html>
