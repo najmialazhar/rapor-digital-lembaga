@@ -1,12 +1,12 @@
 {
   "issues": {
-    "setup": "https://github.com/najmialazhar/rdm-pesantren23/issues/150",
-    "user": "https://github.com/najmialazhar/rdm-pesantren23/issues/151",
-    "acad": "https://github.com/najmialazhar/rdm-pesantren23/issues/152",
-    "stud": "https://github.com/najmialazhar/rdm-pesantren23/issues/153",
-    "ekskul": "https://github.com/najmialazhar/rdm-pesantren23/issues/154",
-    "gradeWalas": "https://github.com/najmialazhar/rdm-pesantren23/issues/155",
-    "printTa": "https://github.com/najmialazhar/rdm-pesantren23/issues/156"
+    "setup": "https://github.com/najmialazhar/rapor-digital-lembaga/issues/150",
+    "user": "https://github.com/najmialazhar/rapor-digital-lembaga/issues/151",
+    "acad": "https://github.com/najmialazhar/rapor-digital-lembaga/issues/152",
+    "stud": "https://github.com/najmialazhar/rapor-digital-lembaga/issues/153",
+    "ekskul": "https://github.com/najmialazhar/rapor-digital-lembaga/issues/154",
+    "gradeWalas": "https://github.com/najmialazhar/rapor-digital-lembaga/issues/155",
+    "printTa": "https://github.com/najmialazhar/rapor-digital-lembaga/issues/156"
   },
   "baseUrl": "http://127.0.0.1:8019",
   "subjectGroups": [

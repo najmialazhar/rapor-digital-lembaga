@@ -31,7 +31,7 @@ try {
     New-Item -ItemType Directory -Force -Path $ReleaseDir | Out-Null
 
     $TempStage = Join-Path ([System.IO.Path]::GetTempPath()) ("rdm-release-" + [System.Guid]::NewGuid().ToString('N'))
-    $ZipPath = Join-Path $ReleaseDir ("rdm-v{0}-production.zip" -f $Version)
+    $ZipPath = Join-Path $ReleaseDir ("rapor-digital-lembaga-v{0}-production.zip" -f $Version)
     if (Test-Path $ZipPath) {
         Remove-Item -Force $ZipPath
     }

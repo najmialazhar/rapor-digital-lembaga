@@ -1,6 +1,6 @@
 # Konvensi Arsitektur & Kontrak Layer
 
-Dokumen ini menjelaskan tata letak **Modular Monolith** dan aturan **1 File = 1 Responsibility** pada proyek **RDM Internal MTs Persis 23**.
+Dokumen ini menjelaskan tata letak **Modular Monolith** dan aturan **1 File = 1 Responsibility** pada proyek **Rapor Digital Lembaga**.
 
 ## Struktur Modul (`app/Modules/<Modul>/`)
 

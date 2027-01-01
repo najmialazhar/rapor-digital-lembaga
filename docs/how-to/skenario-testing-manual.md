@@ -1,6 +1,6 @@
 # Skenario Testing Manual Seluruh Modul
 
-Panduan langkah demi langkah untuk menguji seluruh alur aplikasi **RDM Internal MTs Persis 23** dari kondisi database kosong (`CleanSetupSeeder`) hingga cetak rapor, transisi tahun ajaran, dan cadangan/pemulihan data.
+Panduan langkah demi langkah untuk menguji seluruh alur aplikasi **Rapor Digital Lembaga** dari kondisi database kosong (`CleanSetupSeeder`) hingga cetak rapor, transisi tahun ajaran, dan cadangan/pemulihan data.
 
 ## Urutan Skenario Uji
 

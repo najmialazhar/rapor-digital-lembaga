@@ -1,4 +1,4 @@
-# Peta Jalan Proyek (Roadmap) RDM Internal MTs Persis 23
+# Peta Jalan Proyek (Roadmap) Rapor Digital Lembaga
 
 ## Fase 0 — Pondasi Proyek & Tata Kelola *(Selesai)*
 - [x] Konfigurasi Laravel 13, PHP 8.4, dan database MariaDB `rdm_pesantren`
@@ -23,4 +23,4 @@
 
 ## Fase 4 — Leger & Cetak PDF Rapor
 - [ ] Generate leger nilai kelas (`ReportCards`)
-- [ ] Template cetak PDF rapor siswa (per siswa & massal satu kelas) sesuai standar MTs Persis 23
+- [ ] Template cetak PDF rapor siswa (per siswa & massal satu kelas) sesuai standar lembaga (*white-label*)

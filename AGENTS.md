@@ -1,4 +1,4 @@
-# Aturan Arsitektur & Kolaborasi Agent: RDM Internal MTs Persis 23
+# Aturan Arsitektur & Kolaborasi Agent: Rapor Digital Lembaga
 
 Selamat datang. Aplikasi ini dibangun dengan **Laravel 13**, **PHP 8.4**, **MariaDB**, **Livewire 4**, **Tailwind CSS v4**, dan **daisyUI 5**.
 Panduan teknis Laravel Boost tetap berlaku dan dapat dirujuk di `CLAUDE.md`.
@@ -18,7 +18,7 @@ Panduan teknis Laravel Boost tetap berlaku dan dapat dirujuk di `CLAUDE.md`.
    - **Isolasi Skema Database:** Perubahan migration MariaDB harus diselesaikan di branch/PR tersendiri sebelum fitur UI atau Action di atasnya dikerjakan.
    - **Owned Paths:** Sentuh hanya file yang relevan dengan cakupan issue; hindari refactor acak di luar tugas.
 5. **TDD untuk Domain Logic:** Tulis unit/feature test yang gagal terlebih dahulu di `tests/` sebelum mengimplementasikan `Action` atau aturan bisnis penilaian.
-6. **Privasi Data Madrasah:** Data asli siswa, guru, orang tua, NIK/NISN, atau nilai nyata MTs Persis 23 dilarang keras dimasukkan ke seeder, test fixture, atau commit Git. Gunakan data fiktif/Faker saja.
+6. **Privasi Data Lembaga:** Data asli siswa, guru, orang tua, NIK/NISN, atau nilai nyata sekolah/madrasah dilarang keras dimasukkan ke seeder, test fixture, atau commit Git. Gunakan data fiktif/Faker saja.
 7. **Mandat Satu Bahasa:** Seluruh antarmuka pengguna (UI), pesan validasi, dan dokumentasi proyek (`docs/`) menggunakan **Bahasa Indonesia** yang jelas. Penamaan class, tabel database, kolom, dan identifier kode tetap menggunakan Bahasa Inggris standar Laravel.
 8. **Standar SemVer & Versi UI:** Versi aplikasi wajib mengikuti Semantic Versioning (`MAJOR.MINOR.PATCH`) dengan sumber tunggal `config('app.version')`. Dilarang melakukan *hardcode* nomor versi di modul atau Blade view. Setiap rilis wajib menyinkronkan `config/app.php`, `CHANGELOG.md`, `resources/data/release-notes.json`, halaman `/catatan-rilis`, dan metadata `app_version` pada cadangan `.rdm`.
 
@@ -37,6 +37,6 @@ Seluruh perubahan wajib lulus perintah `composer check` (Pint + Pest + Guardrail
 
 - [Peta Dokumentasi](docs/README.md): Indeks panduan Diataxis, ADR, dan roadmap proyek.
 - [Konvensi Arsitektur](docs/reference/architecture-conventions.md): Tata letak modul, aturan 1 File = 1 Responsibility, dan batas layer.
-- [Glosarium Domain Madrasah](docs/reference/domain-glossary.md): Padanan istilah RDM & sekolah ke penamaan kode.
+- [Glosarium Domain Madrasah](docs/reference/domain-glossary.md): Padanan istilah lembaga & RDM ke penamaan kode.
 - [Alur Kerja Issue & PR](docs/how-to/workflow-issue-dan-pr.md): Panduan 1 Issue = 1 Branch dan isolasi migration.
 - [Standar Versioning & Rilis](docs/standards/versioning-dan-rilis.md): Aturan SemVer, tampilan versi UI, dan SOP rilis.

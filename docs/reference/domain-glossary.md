@@ -1,6 +1,6 @@
-# Glosarium Domain Madrasah (RDM MTs Persis 23)
+# Glosarium Domain Pendidikan (Rapor Digital Lembaga)
 
-Dokumen ini memetakan istilah kerja madrasah dan RDM Kemenag ke penamaan teknis di kode serta database.
+Dokumen ini memetakan istilah kerja sekolah/madrasah dan RDM Kemenag ke penamaan teknis di kode serta database.
 *(Catatan: Istilah dan struktur final akan disesuaikan kembali setelah verifikasi login RDM sekolah dan bedah file `.xlsb` dari Kepala TU.)*
 
 | Istilah Madrasah / RDM | Penamaan Kode / Modul | Keterangan |
